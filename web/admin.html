@@ -2,7 +2,7 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Admin Masjid Al-Contoh</title>
 <link rel="icon" href="imej/favicon.png">
@@ -10,9 +10,10 @@
 <link rel="manifest" href="admin.webmanifest">
 <meta name="theme-color" content="#00615d">
 <link rel="stylesheet" href="gaya.css">
+<link rel="stylesheet" href="admin.css">
 </head>
-<body>
-<p class="demo" id="demo" hidden>DEMO: data rekaan, disimpan dalam pelayar anda sahaja. <a href="index.html">Lihat halaman penaja</a> | <button type="button" class="pautan" id="setSemula">Set semula data demo</button></p>
+<body class="admin">
+<p class="demo" id="demo" hidden>DEMO: data rekaan. <a href="index.html">Buka halaman penaja</a></p>
 <main class="jalur" id="log" hidden>
   <form class="panel masuk" id="borangMasuk">
     <img src="imej/logo.png" alt="Masjid Al-Contoh" width="96">
@@ -28,12 +29,11 @@
   </form>
 </main>
 <div id="app" hidden>
-  <header class="jalur kepalaBiru atas">
-    <div class="jenama"><img src="imej/logo.png" alt=""><span class="tajukAdmin"><b>Masjid Al-Contoh</b>Tajaan Program Ihya Ramadhan 2027<small>Admin <span class="cubaan">Versi Demo</span></small></span><button type="button" class="pautan" id="pasang" hidden>Pasang di skrin utama</button></div>
-    <button type="button" class="pautan" id="keluar">Log keluar</button>
-    <nav id="nav" aria-label="Menu admin"></nav>
-  </header>
-  <main class="jalur" id="kandungan"></main>
+  <header class="kepalaApp"><img src="imej/logo.png" alt="" width="44" height="44">
+    <p><b>Masjid Al-Contoh</b>Tajaan Program Ihya Ramadhan 2027</p><span class="cubaan">Versi Demo</span></header>
+  <button type="button" class="pasang" id="pasang" hidden>Pasang app Admin di telefon ini</button>
+  <main id="kandungan"></main>
+  <nav id="nav" aria-label="Menu admin"></nav>
 </div>
 <dialog id="dialog" aria-labelledby="dTajuk"></dialog>
 <script src="pasang.js"></script>

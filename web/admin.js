@@ -1,7 +1,14 @@
 (async () => {
   const K = window.KONFIGURASI;
   const $ = (id) => document.getElementById(id);
-  const MENU = { dashboard: 'Dashboard', kalendar: 'Kalendar', pengesahan: 'Pengesahan', penaja: 'Penaja', tetapan: 'Tetapan' };
+  const MENU = { dashboard: 'Utama', kalendar: 'Kalendar', pengesahan: 'Sahkan', penaja: 'Penaja', tetapan: 'Tetapan' };
+  const IKON = {
+    dashboard: 'M3 11l9-8 9 8v10h-6v-6H9v6H3z',
+    kalendar: 'M4 5h16v16H4zM4 10h16M8 2v5M16 2v5',
+    pengesahan: 'M12 3a9 9 0 100 18 9 9 0 000-18zM8 12l3 3 5-6',
+    penaja: 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-5 3-7 7-7s7 2 7 7M16 3.5a4 4 0 010 7M18 14.5c2.5 1 4 3 4 6.5',
+    tetapan: 'M4 7h9M19 7h1M4 17h1M11 17h9M16 4a3 3 0 100 6 3 3 0 000-6zM8 14a3 3 0 100 6 3 3 0 000-6z',
+  };
   const STATUS = { menunggu: 'Menunggu', disahkan: 'Disahkan', ditolak: 'Ditolak' };
   let D, kiraan = null, tetapan = null, tajaan = null, dipantau = false, ralatMuat = false;
   let cari = '', tapis = '', url = null;
@@ -16,11 +23,10 @@
   const petunjuk = '<p class="petunjuk"><span><i></i>Disahkan</span><span><i class="tunggu"></i>Menunggu pengesahan</span><span><i class="kosong"></i>Kosong</span></p>';
   const ringkas = (k) => `${k.sah} disahkan, ${k.ditempah - k.sah} menunggu, ${K.lotSehari - k.ditempah} kosong`;
 
-  const jadual = (senarai) => `<div class="skrol"><table><thead><tr><th>Hari</th><th>Penaja</th><th>Lot</th><th>Jumlah</th><th>Status</th><th></th></tr></thead><tbody>
-    ${senarai.map((t) => `<tr><td><b>${t.hari} Ramadhan</b><small>${T.pendek(tarikh(t.hari))}</small></td>
-      <td>${T.esc(t.nama)}<small>${T.esc(t.telefon)}</small></td><td>${t.lot}</td><td>${T.rm(t.jumlah)}</td>
-      <td>${lencana(t.status)}</td><td><button type="button" data-buka="${T.esc(t.id)}">${t.status === 'menunggu' ? 'Semak' : 'Lihat'}</button></td></tr>`).join('')}
-    </tbody></table></div>`;
+  // Setiap baris ialah satu butang besar supaya mudah ditekan dengan ibu jari.
+  const jadual = (senarai) => `<ul class="senarai tajaan">${senarai.map((t) => `<li><button type="button" data-buka="${T.esc(t.id)}">
+      <span><b>${T.esc(t.nama)}</b><small>${t.hari} Ramadhan (${T.pendek(tarikh(t.hari))}), ${t.lot} lot</small></span>
+      <span><b>${T.rm(t.jumlah)}</b>${lencana(t.status)}</span></button></li>`).join('')}</ul>`;
 
   const paparan = {
     dashboard() {
@@ -31,29 +37,18 @@
       const semua = K.lotSehari * K.bilHari;
       const tunggu = menunggu().length;
       const kurang = semuaHari().filter((h) => !T.sudahLepas(tarikh(h)) && T.kiraan(kiraan, h).ditempah < K.lotSehari).slice(0, 5);
-      return `<h1>Dashboard tajaan</h1>
-        <div class="angka">
-          <div class="besar"><span>Tajaan disahkan</span><strong>${T.rm(jum.sah * K.hargaLot)}</strong>
-            <small>${(jum.sah / semua * 100).toFixed(1)}% daripada sasaran ${T.rm(semua * K.hargaLot)}</small></div>
-          <div><span>Menunggu pengesahan</span><strong>${T.rm((jum.tempah - jum.sah) * K.hargaLot)}</strong>
-            <small>${tunggu ? `<a href="#pengesahan">${tunggu} tajaan perlu disemak</a>` : 'Tiada yang perlu disemak'}</small></div>
-          <div><span>Lot disahkan</span><strong>${jum.sah}</strong><small>daripada ${semua} lot</small></div>
-          <div><span>Hari ditaja penuh</span><strong>${jum.penuh}</strong><small>daripada ${K.bilHari} hari</small></div>
-        </div>
-        <div class="dua">
-          <section><h2>Lot ditaja setiap hari</h2>${petunjuk}
-            <div class="carta">${semuaHari().map((h) => {
-              const k = T.kiraan(kiraan, h);
-              return `<button type="button" data-hari="${h}" title="${h} Ramadhan: ${ringkas(k)}" aria-label="${h} Ramadhan: ${ringkas(k)}">
-                <b>${h} Ramadhan</b>${bar(k)}<span>${k.ditempah}/${K.lotSehari}</span></button>`;
-            }).join('')}</div></section>
-          <section><h2>Hari terdekat yang belum penuh</h2>
-            ${kurang.length ? `<ul class="senarai">${kurang.map((h) => {
-              const b = K.lotSehari - T.kiraan(kiraan, h).ditempah;
-              return `<li><button type="button" data-hari="${h}"><span><b>${h} Ramadhan</b><small>${T.penuh(tarikh(h))}</small></span>
-                <span><b>${b} lot</b><small>${T.rm(b * K.hargaLot)} lagi</small></span></button></li>`;
-            }).join('')}</ul>` : '<p class="lembut">Semua hari yang berbaki telah ditempah penuh.</p>'}</section>
-        </div>`;
+      return `${tunggu ? `<a class="perlu" href="#pengesahan"><span><b>${tunggu} tajaan perlu disahkan</b><small>${T.rm((jum.tempah - jum.sah) * K.hargaLot)} menunggu semakan slip</small></span><i>Semak</i></a>` : ''}
+        <section class="besar"><h1>Tajaan disahkan</h1><strong>${T.rm(jum.sah * K.hargaLot)}</strong>
+          <i class="bar"><i style="width:${jum.sah / semua * 100}%"></i></i>
+          <small>${(jum.sah / semua * 100).toFixed(1)}% daripada sasaran ${T.rm(semua * K.hargaLot)}</small></section>
+        <div class="angka"><div><strong>${jum.sah}</strong><small>daripada ${semua} lot disahkan</small></div>
+          <div><strong>${jum.penuh}</strong><small>daripada ${K.bilHari} hari ditaja penuh</small></div></div>
+        <section><h2>Hari terdekat yang belum penuh</h2>
+          ${kurang.length ? `<ul class="senarai">${kurang.map((h) => {
+            const b = K.lotSehari - T.kiraan(kiraan, h).ditempah;
+            return `<li><button type="button" data-hari="${h}"><span><b>${h} Ramadhan</b><small>${T.penuh(tarikh(h))}</small></span>
+              <span><b>${b} lot</b><small>${T.rm(b * K.hargaLot)} lagi</small></span></button></li>`;
+          }).join('')}</ul>` : '<p class="lembut">Semua hari yang berbaki telah ditempah penuh.</p>'}</section>`;
     },
     kalendar: () => `<h1>Kalendar tajaan</h1><p class="lembut">Tekan mana-mana hari untuk melihat penajanya.</p>${petunjuk}
       <div class="kalendar luas">${T.kalendar(tetapan.mula, (h, d) => {
@@ -63,7 +58,7 @@
       })}</div>`,
     pengesahan() {
       const s = menunggu();
-      return `<h1>Pengesahan tajaan</h1>${s.length
+      return `<h1>Sahkan tajaan</h1>${s.length
         ? `<p class="lembut">${s.length} tajaan menunggu, yang paling lama di atas.</p>${jadual(s)}`
         : '<p class="lembut">Tiada tajaan yang menunggu pengesahan.</p>'}`;
     },
@@ -71,14 +66,15 @@
       <div class="tapisan"><div><label for="cari">Cari</label><input id="cari" type="search" placeholder="Nama, telefon atau no. rujukan" value="${T.esc(cari)}"></div>
       <div><label for="tapis">Status</label><select id="tapis"><option value="">Semua</option>
         ${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${k === tapis ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
-      <button type="button" id="csv">Muat turun CSV</button></div><div id="hasil">${hasil()}</div>`,
+      <button type="button" id="csv">Kongsi senarai (CSV)</button></div><div id="hasil">${hasil()}</div>`,
     tetapan: () => `<h1>Tetapan</h1><form id="borangTetapan" class="panel sempit">
       <label for="mula">Tarikh 1 Ramadhan</label><input id="mula" type="date" required value="${T.esc(tetapan.mula)}">
       <p class="lembut kecil">Tajaan disimpan ikut hari Ramadhan. Jika tarikh ini diubah, semua tajaan beralih bersama.</p>
       <label for="bank">Nama bank</label><input id="bank" required maxlength="60" value="${T.esc(tetapan.bank)}">
       <label for="noAkaun">No. akaun</label><input id="noAkaun" required inputmode="numeric" maxlength="30" value="${T.esc(tetapan.noAkaun)}">
       <label for="namaAkaun">Nama pemegang akaun</label><input id="namaAkaun" required maxlength="100" value="${T.esc(tetapan.namaAkaun)}">
-      <p id="mesejTetapan" role="status"></p><button class="utama">Simpan tetapan</button></form>`,
+      <p id="mesejTetapan" role="status"></p><button class="utama">Simpan tetapan</button></form>
+      <div class="akaun">${D.demo ? '<button type="button" id="setSemula">Set semula data demo</button>' : ''}<button type="button" id="keluar">Log keluar</button></div>`,
   };
 
   function ditapis() {
@@ -104,7 +100,7 @@
     if (!kiraan || !tetapan || !tajaan) { $('kandungan').innerHTML = '<p class="lembut">Memuatkan…</p>'; return; }
     const n = menunggu().length;
     $('nav').innerHTML = Object.entries(MENU).map(([k, v]) =>
-      `<a href="#${k}" ${k === tab() ? 'aria-current="page"' : ''}>${v}${k === 'pengesahan' && n ? ` <b>${n}</b>` : ''}</a>`).join('');
+      `<a href="#${k}" ${k === tab() ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IKON[k]}"/></svg>${v}${k === 'pengesahan' && n ? `<b aria-label="${n} menunggu">${n}</b>` : ''}</a>`).join('');
     // Kemas kini data masa nyata tidak boleh memadam apa yang sedang ditaip.
     if (!paksa && tab() === 'tetapan' && $('borangTetapan')) return;
     if (!paksa && tab() === 'penaja' && $('hasil')) { $('hasil').innerHTML = hasil(); return; }
@@ -183,12 +179,18 @@ Terima kasih atas sumbangan tuan/puan bagi juadah berbuka, moreh, tazkirah dan l
     const s = String(v ?? '');
     return `"${(/^[=+\-@\t\r]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`;
   };
-  function muatTurunCsv() {
+  async function muatTurunCsv() {
     const baris = [['No. rujukan', 'Hari Ramadhan', 'Tarikh', 'Nama', 'Telefon', 'E-mel', 'Lot', 'Jumlah (RM)', 'Status', 'Catatan'],
       ...ditapis().map((t) => [t.id, t.hari, T.penuh(tarikh(t.hari)), t.nama, t.telefon, t.emel, t.lot, t.jumlah, STATUS[t.status], t.catatan])];
+    const fail = new File(['\ufeff' + baris.map((b) => b.map(medan).join(',')).join('\r\n')], 'penaja-demo.csv', { type: 'text/csv' });
+    // Telefon: buka menu Kongsi (WhatsApp, e-mel, Drive). Jika tiada, muat turun.
+    if (navigator.canShare?.({ files: [fail] })) {
+      try { await navigator.share({ files: [fail], title: 'Senarai penaja' }); return; }
+      catch (e) { if (e.name === 'AbortError') return; }
+    }
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['\ufeff' + baris.map((b) => b.map(medan).join(',')).join('\r\n')], { type: 'text/csv' }));
-    a.download = 'penaja-demo.csv';
+    a.href = URL.createObjectURL(fail);
+    a.download = fail.name;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
@@ -200,6 +202,10 @@ Terima kasih atas sumbangan tuan/puan bagi juadah berbuka, moreh, tazkirah dan l
     else if (b.dataset.buka) bukaTajaan(b.dataset.buka);
     else if ('tutup' in b.dataset) $('dialog').close();
     else if (b.id === 'csv') muatTurunCsv();
+    else if (b.id === 'keluar') { await D.keluar(); location.reload(); }
+    else if (b.id === 'setSemula') {
+      if (confirm('Padam semua tajaan ujian dan kembali kepada data asal?')) { await D.setSemula(); location.hash = 'dashboard'; }
+    }
     else if (b.id === 'mulaTolak') { $('kotakTolak').hidden = false; b.hidden = true; $('sebab').focus(); }
     else if (b.dataset.status) {
       const sebab = b.dataset.status === 'ditolak' ? $('sebab').value.trim() : '';
@@ -249,9 +255,7 @@ Terima kasih atas sumbangan tuan/puan bagi juadah berbuka, moreh, tazkirah dan l
     $('demo').hidden = false;
     $('medanMasuk').hidden = true;
     $('butangMasuk').textContent = 'Masuk sebagai admin demo';
-    $('setSemula').onclick = () => D.setSemula();
   }
-  $('keluar').onclick = async () => { await D.keluar(); location.reload(); };
   D.pantauAdmin((siapa, mesej) => {
     $('log').hidden = !!siapa;
     $('app').hidden = !siapa;

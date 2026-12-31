@@ -1,0 +1,32 @@
+/* Halaman admin direka untuk telefon. Pada skrin lebar ia kekal selebar telefon. */
+.admin{max-width:560px;margin:0 auto;-webkit-tap-highlight-color:transparent}
+.admin h1{font-size:26px}.admin h2{font-size:20px;margin-top:32px}
+.admin #kandungan{padding:20px 16px calc(104px + env(safe-area-inset-bottom))}
+.admin button{min-height:48px}.admin input,.admin select{min-height:48px;font-size:16px}
+.kepalaApp{position:sticky;top:0;z-index:4;background:var(--gelap);color:#fff;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
+.kepalaApp img{flex:none;background:#fff;border-radius:50%;padding:2px}
+.kepalaApp p{flex:1;margin:0;font-size:13px;line-height:1.3}.kepalaApp b{display:block;font-size:18px;line-height:1.2}
+.kepalaApp .cubaan{font-size:12px;padding:2px 7px}
+.pasang{display:block;width:100%;border:0;border-radius:0;background:var(--lembut);color:var(--gelap);font-weight:600;text-decoration:underline}
+.admin nav{position:fixed;z-index:4;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:grid;grid-template-columns:repeat(5,1fr);overflow:visible;background:#fff;border-top:1px solid var(--garis);padding-bottom:env(safe-area-inset-bottom)}
+.admin nav a{position:relative;display:grid;justify-items:center;gap:2px;padding:9px 0 8px;border:0;color:var(--teks2);font-size:13px;line-height:1.2}
+.admin nav a[aria-current]{color:var(--gelap);box-shadow:inset 0 4px var(--utama)}
+.admin nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.admin nav a[aria-current] svg{stroke-width:2.4}
+.admin nav b{position:absolute;top:5px;left:calc(50% + 6px);min-width:20px;text-align:center;padding:1px 5px;font-size:12px}
+.perlu{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--emas);color:#1d1600;border-radius:12px;padding:14px 16px;margin-bottom:24px;text-decoration:none}
+.perlu b{font-size:18px}.perlu small{color:inherit}.perlu i{flex:none;font-style:normal;font-weight:600;text-decoration:underline}
+.admin .besar h1{font-size:16px;font-weight:400;margin:0}.admin .besar strong{display:block;font-size:48px;line-height:1.1;margin-bottom:12px}
+.admin .besar .bar{height:12px;border-radius:6px;margin-bottom:6px}
+.admin .angka{grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 0}.admin .angka strong{font-size:30px}
+.tajaan button{min-height:68px}.tajaan button>span:first-child{overflow-wrap:anywhere}.tajaan button>span:last-child{display:grid;justify-items:end;gap:4px}
+.admin .tapisan{grid-template-columns:1fr}.admin .panel{border:0;padding:0;max-width:none}
+.admin .masuk{padding:0 8px}
+.akaun{display:grid;gap:12px;margin-top:32px;padding-top:24px;border-top:1px solid var(--garis)}
+.admin .luas .hari{min-height:88px}
+/* Butiran dibuka sebagai helaian dari bawah, dengan butang sentiasa dalam capaian. */
+.admin dialog{width:100%;max-width:560px;max-height:92dvh;margin:auto auto 0;border-radius:16px 16px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom))}
+.admin .tindakan{position:sticky;bottom:0;background:#fff;padding:12px 0;margin:0}
+.admin .tindakan>*{min-height:52px;display:grid;place-content:center}
+.admin .slip img{max-height:46dvh}
+.admin dialog h2{margin-top:0}
