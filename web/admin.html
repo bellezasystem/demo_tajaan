@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin Masjid Al-Contoh</title>
+<link rel="icon" href="imej/favicon.png">
+<link rel="apple-touch-icon" href="imej/apple-touch-icon.png">
+<link rel="manifest" href="admin.webmanifest">
+<meta name="theme-color" content="#00615d">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<p class="demo" id="demo" hidden>DEMO: data rekaan, disimpan dalam pelayar anda sahaja. <a href="index.html">Lihat halaman penaja</a> | <button type="button" class="pautan" id="setSemula">Set semula data demo</button></p>
+<main class="jalur" id="log" hidden>
+  <form class="panel masuk" id="borangMasuk">
+    <img src="imej/logo.png" alt="Masjid Al-Contoh" width="96">
+    <h1>Masjid Al-Contoh</h1>
+    <p class="ajakan">Tajaan Program Ihya Ramadhan 2027</p>
+    <p class="lembut">Log masuk admin <span class="cubaan">Versi Demo</span></p>
+    <div id="medanMasuk">
+      <label for="emel">E-mel</label><input id="emel" type="email" autocomplete="username">
+      <label for="kata">Kata laluan</label><input id="kata" type="password" autocomplete="current-password">
+    </div>
+    <p class="ralat" id="ralatMasuk" role="alert" hidden></p>
+    <button class="utama" id="butangMasuk">Log masuk</button>
+  </form>
+</main>
+<div id="app" hidden>
+  <header class="jalur kepalaBiru atas">
+    <div class="jenama"><img src="imej/logo.png" alt=""><span class="tajukAdmin"><b>Masjid Al-Contoh</b>Tajaan Program Ihya Ramadhan 2027<small>Admin <span class="cubaan">Versi Demo</span></small></span><button type="button" class="pautan" id="pasang" hidden>Pasang di skrin utama</button></div>
+    <button type="button" class="pautan" id="keluar">Log keluar</button>
+    <nav id="nav" aria-label="Menu admin"></nav>
+  </header>
+  <main class="jalur" id="kandungan"></main>
+</div>
+<dialog id="dialog" aria-labelledby="dTajuk"></dialog>
+<script src="pasang.js"></script>
+<script src="konfigurasi.js"></script>
+<script src="teras.js"></script>
+<script src="data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
