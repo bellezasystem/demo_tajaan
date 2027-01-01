@@ -5,7 +5,7 @@ window.KONFIGURASI = {
   hargaLot: 100,
   bilHari: 29,
 
-  // imej/qr-bayaran.jpg milik akaun ini. QR hanya dipapar jika no. akaun dalam
+  // imej/qr-contoh.png milik akaun ini. Di luar mod demo, QR hanya dipapar jika no. akaun dalam
   // Tetapan masih sama, supaya QR lama tidak kekal selepas akaun ditukar.
   akaunQr: '000000000000',
 

@@ -43,7 +43,8 @@
       ? `<span>${T.esc(tetapan.bank)}</span><strong>${T.esc(tetapan.noAkaun)}</strong><span>${T.esc(tetapan.namaAkaun)}</span>
          <button type="button" class="pautan" id="salin">Salin no. akaun</button>`
       : '<span>No. akaun masjid belum ditetapkan oleh admin.</span>';
-    $('qr').hidden = !ada || ada.replace(/\D/g, '') !== K.akaunQr;
+    // Mod demo sentiasa memaparkan QR contoh, walaupun no. akaun ditukar.
+    $('qr').hidden = !D.demo && (!ada || ada.replace(/\D/g, '') !== K.akaunQr);
     // Penaja sebenar tidak boleh menghantar selagi akaun bank belum ada.
     $('hantar').disabled = b <= 0 || (!ada && !D.demo);
     kira();
